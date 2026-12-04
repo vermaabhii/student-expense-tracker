@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Student Expense Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a href="dashboard.html" class="brand-link">
+        <img src="assets/icons/logo.svg" alt="Student Expense Tracker logo" class="brand-logo" />
+        <span class="brand-text">
+          <span class="brand-name">UniLedger</span>
+          <span class="brand-sub">Student Expense Tracker</span>
+        </span>
+      </a>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item" data-nav="dashboard">
+          <i class="fa-solid fa-table-columns" aria-hidden="true"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="transactions.html" class="nav-item" data-nav="transactions">
+          <i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i>
+          <span>Transactions</span>
+        </a>
+        <a href="add-transaction.html" class="nav-item" data-nav="add-transaction">
+          <i class="fa-solid fa-circle-plus" aria-hidden="true"></i>
+          <span>Add Transaction</span>
+        </a>
+        <a href="budget.html" class="nav-item" data-nav="budget">
+          <i class="fa-solid fa-bullseye" aria-hidden="true"></i>
+          <span>Budgets</span>
+        </a>
+        <a href="reports.html" class="nav-item" data-nav="reports">
+          <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+          <span>Reports</span>
+        </a>
+        <a href="settings.html" class="nav-item" data-nav="settings">
+          <i class="fa-solid fa-gear" aria-hidden="true"></i>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <div class="user-avatar" data-user-initials>AS</div>
+          <div class="user-meta">
+            <div class="user-name-row">
+              <span class="user-name" data-user-name>Student</span>
+              <span class="demo-chip" data-demo-badge hidden>Demo</span>
+            </div>
+            <div class="user-email" data-user-email>student@university.edu</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm btn-block" data-action="logout">
+          <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Navigation Drawer -->
+    <dialog id="mobile-nav-drawer" class="drawer-dialog" aria-label="Mobile navigation drawer">
+      <div class="drawer-inner">
+        <div class="drawer-header">
+          <a href="dashboard.html" class="brand-link">
+            <img src="assets/icons/logo.svg" alt="" class="brand-logo" />
+            <span class="brand-text">
+              <span class="brand-name">UniLedger</span>
+              <span class="brand-sub">Student Tracker</span>
+            </span>
+          </a>
+          <button type="button" class="icon-btn" data-close-drawer aria-label="Close navigation menu" autofocus>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-item" data-nav="dashboard">
+            <i class="fa-solid fa-table-columns" aria-hidden="true"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="transactions.html" class="nav-item" data-nav="transactions">
+            <i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i>
+            <span>Transactions</span>
+          </a>
+          <a href="add-transaction.html" class="nav-item" data-nav="add-transaction">
+            <i class="fa-solid fa-circle-plus" aria-hidden="true"></i>
+            <span>Add Transaction</span>
+          </a>
+          <a href="budget.html" class="nav-item" data-nav="budget">
+            <i class="fa-solid fa-bullseye" aria-hidden="true"></i>
+            <span>Budgets</span>
+          </a>
+          <a href="reports.html" class="nav-item" data-nav="reports">
+            <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+            <span>Reports</span>
+          </a>
+          <a href="settings.html" class="nav-item" data-nav="settings">
+            <i class="fa-solid fa-gear" aria-hidden="true"></i>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="user-pill">
+            <div class="user-avatar" data-user-initials>AS</div>
+            <div class="user-meta">
+              <div class="user-name-row">
+                <span class="user-name" data-user-name>Student</span>
+                <span class="demo-chip" data-demo-badge hidden>Demo</span>
+              </div>
+              <div class="user-email" data-user-email>student@university.edu</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm btn-block" data-action="logout">
+            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+            Logout
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Main Content -->
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            class="icon-btn mobile-menu-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+          >
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+          <div>
+            <h1 class="page-title">Financial Overview</h1>
+            <p class="page-subtitle" id="dashboard-subtitle">Your student balance, budget, and recent activity</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" data-action="toggle-theme" aria-label="Toggle theme">
+            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          </button>
+          <a href="add-transaction.html" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            <span>Add Transaction</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <!-- Dynamic Budget Alert Banner -->
+        <div id="dashboard-budget-alert" class="alert-banner" hidden role="status"></div>
+
+        <!-- KPI Summary Cards -->
+        <section class="kpi-grid" aria-label="Key financial metrics">
+          <article class="kpi-card kpi-card-featured">
+            <div class="kpi-top">
+              <span class="kpi-label">Total Balance</span>
+              <div class="kpi-icon"><i class="fa-solid fa-wallet" aria-hidden="true"></i></div>
+            </div>
+            <p class="kpi-value" id="kpi-balance">₹0</p>
+            <div class="kpi-meta">
+              <span id="kpi-balance-note">All-time net balance</span>
+              <span id="kpi-tx-count">0 records</span>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Total Income</span>
+              <div class="kpi-icon kpi-icon-income"><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i></div>
+            </div>
+            <p class="kpi-value" id="kpi-income">₹0</p>
+            <div class="kpi-meta">
+              <span>This month</span>
+              <strong id="kpi-month-income" class="tabular-nums">₹0</strong>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Total Expenses</span>
+              <div class="kpi-icon kpi-icon-expense"><i class="fa-solid fa-arrow-trend-down" aria-hidden="true"></i></div>
+            </div>
+            <p class="kpi-value" id="kpi-expenses">₹0</p>
+            <div class="kpi-meta">
+              <span>This month</span>
+              <strong id="kpi-month-expenses" class="tabular-nums">₹0</strong>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Monthly Budget</span>
+              <div class="kpi-icon kpi-icon-budget"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></div>
+            </div>
+            <p class="kpi-value" id="kpi-budget-limit">₹0</p>
+            <div class="progress-track progress-track-sm" aria-hidden="true">
+              <div id="kpi-budget-bar" class="progress-fill" style="width: 0%;"></div>
+            </div>
+            <div class="kpi-meta">
+              <span id="kpi-budget-remaining">₹0 left</span>
+              <span id="kpi-budget-pct" class="badge badge-healthy">0%</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Charts Row -->
+        <section class="grid-asymmetric" aria-label="Spending charts">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Monthly Spending Overview</h2>
+                <p class="card-subtitle">Income vs expenses over the past 6 months</p>
+              </div>
+              <a href="reports.html" class="btn btn-ghost btn-sm">
+                Full Reports <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+            <div id="overview-chart-wrap" class="chart-box">
+              <canvas id="dashboard-overview-chart" aria-label="Monthly spending overview chart"></canvas>
+            </div>
+            <div id="overview-chart-empty" class="empty-state" hidden>
+              <div class="empty-state-icon"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></div>
+              <h3>No monthly activity yet</h3>
+              <p>Add your first income or expense to visualize your monthly trends.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Expense Category Breakdown</h2>
+                <p class="card-subtitle" id="breakdown-subtitle">This month's spending by category</p>
+              </div>
+              <a href="budget.html" class="btn btn-ghost btn-sm">Manage Budgets</a>
+            </div>
+            <div id="category-chart-wrap" class="chart-box">
+              <canvas id="dashboard-category-chart" aria-label="Expense category breakdown chart"></canvas>
+            </div>
+            <div id="category-chart-empty" class="empty-state" hidden>
+              <div class="empty-state-icon"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></div>
+              <h3>No expenses recorded</h3>
+              <p>Expenses you add will appear here grouped by category.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Recent Transactions -->
+        <section class="card" aria-label="Recent transactions">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Recent Transactions</h2>
+              <p class="card-subtitle">Your latest recorded income and expenses (sample records are tagged)</p>
+            </div>
+            <div class="topbar-actions">
+              <a href="transactions.html" class="btn btn-secondary btn-sm">View All</a>
+              <a href="add-transaction.html" class="btn btn-primary btn-sm">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                Add New
+              </a>
+            </div>
+          </div>
+
+          <div id="recent-transactions-list" class="tx-list"></div>
+
+          <div id="recent-transactions-empty" class="empty-state" hidden>
+            <div class="empty-state-icon"><i class="fa-solid fa-receipt" aria-hidden="true"></i></div>
+            <h3>No transactions yet</h3>
+            <p>Start logging your allowance or campus expenses, or restore realistic sample student records.</p>
+            <div class="hero-cta-row" style="justify-content: center;">
+              <a href="add-transaction.html" class="btn btn-primary btn-sm">Add Transaction</a>
+              <button type="button" id="dashboard-restore-sample" class="btn btn-secondary btn-sm">Load Sample Data</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

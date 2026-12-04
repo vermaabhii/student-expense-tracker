@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — Student Expense Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <div class="auth-header">
+      <a href="index.html" aria-label="Back to home">
+        <img src="assets/icons/logo.svg" alt="Student Expense Tracker" class="brand-logo" style="width: 48px; height: 48px;" />
+      </a>
+      <h1>Create your account</h1>
+      <p>Start managing your campus budget in seconds</p>
+    </div>
+
+    <form id="register-form" novalidate class="form-grid" style="grid-template-columns: 1fr;">
+      <div class="form-group">
+        <label for="reg-name" class="form-label">Full Name</label>
+        <input
+          type="text"
+          id="reg-name"
+          class="form-control"
+          placeholder="e.g., Priya Verma"
+          autocomplete="name"
+          required
+          minlength="2"
+        />
+        <span id="reg-name-error" class="error-msg" hidden></span>
+      </div>
+
+      <div class="form-group">
+        <label for="reg-email" class="form-label">Email Address</label>
+        <input
+          type="email"
+          id="reg-email"
+          class="form-control"
+          placeholder="you@university.edu"
+          autocomplete="email"
+          required
+        />
+        <span id="reg-email-error" class="error-msg" hidden></span>
+      </div>
+
+      <div class="form-group">
+        <label for="reg-password" class="form-label">Password</label>
+        <div class="input-with-suffix">
+          <input
+            type="password"
+            id="reg-password"
+            class="form-control"
+            placeholder="At least 6 chars with a letter & number"
+            autocomplete="new-password"
+            required
+            minlength="6"
+          />
+          <button type="button" class="input-suffix-btn" data-toggle-password="reg-password" aria-label="Show password">
+            <i class="fa-regular fa-eye" aria-hidden="true"></i>
+          </button>
+        </div>
+        <span id="reg-password-error" class="error-msg" hidden></span>
+      </div>
+
+      <div class="form-group">
+        <label for="reg-confirm-password" class="form-label">Confirm Password</label>
+        <div class="input-with-suffix">
+          <input
+            type="password"
+            id="reg-confirm-password"
+            class="form-control"
+            placeholder="Re-enter password"
+            autocomplete="new-password"
+            required
+          />
+          <button type="button" class="input-suffix-btn" data-toggle-password="reg-confirm-password" aria-label="Show confirm password">
+            <i class="fa-regular fa-eye" aria-hidden="true"></i>
+          </button>
+        </div>
+        <span id="reg-confirm-password-error" class="error-msg" hidden></span>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="reg-load-sample" checked />
+        <span>Load realistic student sample transactions (INR ₹) so charts and budgets are pre-populated</span>
+      </label>
+
+      <button type="submit" class="btn btn-primary btn-block">
+        <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+        Create Account
+      </button>
+    </form>
+
+    <div class="demo-credentials-box">
+      <span><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Demonstration account system only: profile and financial records are stored locally in your browser's LocalStorage.</span>
+    </div>
+
+    <p class="auth-footer">
+      Already have an account? <a href="login.html">Sign in</a>
+    </p>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

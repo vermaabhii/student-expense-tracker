@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — Student Expense Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a href="dashboard.html" class="brand-link">
+        <img src="assets/icons/logo.svg" alt="Student Expense Tracker logo" class="brand-logo" />
+        <span class="brand-text">
+          <span class="brand-name">UniLedger</span>
+          <span class="brand-sub">Student Expense Tracker</span>
+        </span>
+      </a>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item" data-nav="dashboard">
+          <i class="fa-solid fa-table-columns" aria-hidden="true"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="transactions.html" class="nav-item" data-nav="transactions">
+          <i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i>
+          <span>Transactions</span>
+        </a>
+        <a href="add-transaction.html" class="nav-item" data-nav="add-transaction">
+          <i class="fa-solid fa-circle-plus" aria-hidden="true"></i>
+          <span>Add Transaction</span>
+        </a>
+        <a href="budget.html" class="nav-item" data-nav="budget">
+          <i class="fa-solid fa-bullseye" aria-hidden="true"></i>
+          <span>Budgets</span>
+        </a>
+        <a href="reports.html" class="nav-item" data-nav="reports">
+          <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+          <span>Reports</span>
+        </a>
+        <a href="settings.html" class="nav-item" data-nav="settings">
+          <i class="fa-solid fa-gear" aria-hidden="true"></i>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <div class="user-avatar" data-user-initials>AS</div>
+          <div class="user-meta">
+            <div class="user-name-row">
+              <span class="user-name" data-user-name>Student</span>
+              <span class="demo-chip" data-demo-badge hidden>Demo</span>
+            </div>
+            <div class="user-email" data-user-email>student@university.edu</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm btn-block" data-action="logout">
+          <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Navigation Drawer -->
+    <dialog id="mobile-nav-drawer" class="drawer-dialog" aria-label="Mobile navigation drawer">
+      <div class="drawer-inner">
+        <div class="drawer-header">
+          <a href="dashboard.html" class="brand-link">
+            <img src="assets/icons/logo.svg" alt="" class="brand-logo" />
+            <span class="brand-text">
+              <span class="brand-name">UniLedger</span>
+              <span class="brand-sub">Student Tracker</span>
+            </span>
+          </a>
+          <button type="button" class="icon-btn" data-close-drawer aria-label="Close navigation menu" autofocus>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-item" data-nav="dashboard">
+            <i class="fa-solid fa-table-columns" aria-hidden="true"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="transactions.html" class="nav-item" data-nav="transactions">
+            <i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i>
+            <span>Transactions</span>
+          </a>
+          <a href="add-transaction.html" class="nav-item" data-nav="add-transaction">
+            <i class="fa-solid fa-circle-plus" aria-hidden="true"></i>
+            <span>Add Transaction</span>
+          </a>
+          <a href="budget.html" class="nav-item" data-nav="budget">
+            <i class="fa-solid fa-bullseye" aria-hidden="true"></i>
+            <span>Budgets</span>
+          </a>
+          <a href="reports.html" class="nav-item" data-nav="reports">
+            <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+            <span>Reports</span>
+          </a>
+          <a href="settings.html" class="nav-item" data-nav="settings">
+            <i class="fa-solid fa-gear" aria-hidden="true"></i>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="user-pill">
+            <div class="user-avatar" data-user-initials>AS</div>
+            <div class="user-meta">
+              <div class="user-name-row">
+                <span class="user-name" data-user-name>Student</span>
+                <span class="demo-chip" data-demo-badge hidden>Demo</span>
+              </div>
+              <div class="user-email" data-user-email>student@university.edu</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm btn-block" data-action="logout">
+            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+            Logout
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Main Content -->
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            class="icon-btn mobile-menu-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+          >
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+          <div>
+            <h1 class="page-title">Settings</h1>
+            <p class="page-subtitle">Manage your profile, currency, theme, and stored data</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" data-action="toggle-theme" aria-label="Toggle theme">
+            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="settings-grid">
+          <!-- Profile Card -->
+          <section class="card" aria-label="Profile details">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Student Profile</h2>
+                <p class="card-subtitle">Local demonstration account details</p>
+              </div>
+              <span id="settings-account-badge" class="badge badge-neutral">Account</span>
+            </div>
+
+            <div class="profile-summary">
+              <div class="profile-avatar-lg" data-user-initials>AS</div>
+              <div>
+                <div style="font-weight: 700; font-size: 1.05rem;" data-user-name>Alex Sharma</div>
+                <div style="color: var(--text-muted); font-size: 0.86rem;" data-user-email>alex@university.edu</div>
+                <div class="field-hint" id="settings-joined-at" style="margin-top: 0.2rem;">Joined: —</div>
+              </div>
+            </div>
+
+            <form id="profile-name-form" novalidate class="form-grid" style="grid-template-columns: 1fr;">
+              <div class="form-group">
+                <label for="settings-display-name" class="form-label">Display Name</label>
+                <input
+                  type="text"
+                  id="settings-display-name"
+                  class="form-control"
+                  minlength="2"
+                  maxlength="60"
+                  required
+                />
+                <span id="settings-display-name-error" class="error-msg" hidden></span>
+              </div>
+              <div>
+                <button type="submit" class="btn btn-primary">
+                  <i class="fa-solid fa-check" aria-hidden="true"></i>
+                  Update Display Name
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Preferences Card -->
+          <section class="card" aria-label="App preferences">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Preferences</h2>
+                <p class="card-subtitle">Customize currency display and visual appearance</p>
+              </div>
+            </div>
+
+            <div class="form-grid" style="grid-template-columns: 1fr; gap: 1.25rem;">
+              <div class="form-group">
+                <label for="settings-currency" class="form-label">Display Currency</label>
+                <select id="settings-currency" class="form-select"></select>
+                <span class="field-hint">Default is INR (₹). Changes apply immediately across all pages.</span>
+              </div>
+
+              <div class="form-group">
+                <span class="form-label">Appearance Theme</span>
+                <div class="theme-switch-group" role="group" aria-label="Color theme">
+                  <button type="button" class="theme-option-btn" data-theme-choice="light">
+                    <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                    Light Mode
+                  </button>
+                  <button type="button" class="theme-option-btn" data-theme-choice="dark">
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                    Dark Mode
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Data Management Card -->
+          <section class="card" aria-label="LocalStorage data management">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Data &amp; Sample Records</h2>
+                <p class="card-subtitle">Manage transactions saved in your browser's LocalStorage</p>
+              </div>
+            </div>
+
+            <div class="summary-strip" style="margin-bottom: 1rem;">
+              <div class="summary-strip-item">
+                <span class="summary-strip-label">Total Records:</span>
+                <strong id="settings-total-count" class="summary-strip-val tabular-nums">0</strong>
+              </div>
+              <div class="summary-strip-item">
+                <span class="summary-strip-label">Sample Records:</span>
+                <strong id="settings-sample-count" class="summary-strip-val tabular-nums">0</strong>
+              </div>
+              <div class="summary-strip-item">
+                <span class="summary-strip-label">Your Added Records:</span>
+                <strong id="settings-user-count" class="summary-strip-val tabular-nums">0</strong>
+              </div>
+            </div>
+
+            <div class="danger-zone-actions">
+              <button type="button" id="reset-sample-btn" class="btn btn-secondary">
+                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                Reset Sample Data
+              </button>
+              <button type="button" id="clear-data-btn" class="btn btn-danger">
+                <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+                Clear Transaction Data
+              </button>
+            </div>
+            <p class="field-hint" style="margin-top: 0.75rem;">
+              <strong>Reset Sample Data</strong> restores default student sample records and budgets while keeping your own added transactions. <strong>Clear Transaction Data</strong> removes all transactions so you can start with a blank slate.
+            </p>
+          </section>
+
+          <!-- Session & Account Card -->
+          <section class="card" aria-label="Account session">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Session &amp; Security Note</h2>
+                <p class="card-subtitle">Demonstration authentication status</p>
+              </div>
+            </div>
+
+            <p class="field-hint" style="margin-top: 0; margin-bottom: 1.1rem; line-height: 1.6;">
+              This application uses browser <code>LocalStorage</code> to simulate student registration, sign-in, and per-user data storage. It is designed for learning and personal offline tracking—not production-grade security.
+            </p>
+
+            <button type="button" class="btn btn-secondary" data-action="logout">
+              <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+              Logout of Current Session
+            </button>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

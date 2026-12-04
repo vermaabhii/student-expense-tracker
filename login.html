@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Student Expense Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <div class="auth-header">
+      <a href="index.html" aria-label="Back to home">
+        <img src="assets/icons/logo.svg" alt="Student Expense Tracker" class="brand-logo" style="width: 48px; height: 48px;" />
+      </a>
+      <h1>Welcome back</h1>
+      <p>Sign in to view your student budget and expenses</p>
+    </div>
+
+    <div id="login-form-alert" class="alert-banner alert-banner-danger" role="alert" hidden></div>
+
+    <form id="login-form" novalidate class="form-grid" style="grid-template-columns: 1fr;">
+      <div class="form-group">
+        <label for="login-email" class="form-label">Email Address</label>
+        <input
+          type="email"
+          id="login-email"
+          class="form-control"
+          placeholder="alex@university.edu"
+          autocomplete="email"
+          required
+        />
+        <span id="login-email-error" class="error-msg" hidden></span>
+      </div>
+
+      <div class="form-group">
+        <label for="login-password" class="form-label">Password</label>
+        <div class="input-with-suffix">
+          <input
+            type="password"
+            id="login-password"
+            class="form-control"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          />
+          <button type="button" class="input-suffix-btn" data-toggle-password="login-password" aria-label="Show password">
+            <i class="fa-regular fa-eye" aria-hidden="true"></i>
+          </button>
+        </div>
+        <span id="login-password-error" class="error-msg" hidden></span>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">
+        <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+        Sign In
+      </button>
+    </form>
+
+    <div class="auth-divider">or try instant demo</div>
+
+    <button type="button" id="demo-login-btn" class="btn btn-secondary btn-block">
+      <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+      Continue as Demo Student
+    </button>
+
+    <div class="demo-credentials-box">
+      <strong>Demo Credentials (LocalStorage only):</strong>
+      <span>Email: <code>alex@university.edu</code></span>
+      <span>Password: <code>Student@123</code></span>
+      <span style="margin-top: 0.2rem; color: var(--text-muted);">Note: This demo sign-in stores data locally in your browser and is not production-grade authentication.</span>
+    </div>
+
+    <p class="auth-footer">
+      New to Student Expense Tracker? <a href="register.html">Create an account</a>
+    </p>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
